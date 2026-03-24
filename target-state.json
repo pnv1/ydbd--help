@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-03-10T09:47:58.639Z",
+  "exportedAt": "2026-03-24T12:39:22.292Z",
   "basedOnCurrentState": "1.4",
   "rootOptions": {
     "{-d|--dump}": {
@@ -104,8 +104,8 @@
           "comment": "Устаревшая опция. Задаётся в секции blob_storage_config файла --yaml-config."
         },
         "--log-file": {
-          "visible": false,
-          "comment": "Устаревшая опция. Задаётся в секции log файла --yaml-config."
+          "visible": true,
+          "comment": "Задаётся в секции log файла --yaml-config.\nНО: для динамических нод потенциально нужна (см. audit-file)"
         },
         "--ic-file": {
           "visible": false,
@@ -216,8 +216,8 @@
           "comment": "Устаревшая опция. Задаётся в секции metering_config файла --yaml-config."
         },
         "--audit-file": {
-          "visible": false,
-          "comment": "Устаревшая опция. Задаётся в секции audit_config файла --yaml-config."
+          "visible": true,
+          "comment": "Задаётся в секции audit_config файла --yaml-config.\nНО: нужен для старта динамических нод.\nКогда нужно разнести аудит файлы для разных динамических нод"
         },
         "--mbus": {
           "visible": false,
@@ -324,8 +324,8 @@
           "comment": "Задаётся в конфиге: https://github.com/ydb-platform/ydb/blob/main/ydb/core/protos/config.proto#L187 (nameservice_config.suppress_version_check)"
         },
         "--node-type": {
-          "visible": false,
-          "comment": "Задаётся в конфиге: https://github.com/ydb-platform/ydb/blob/main/ydb/core/protos/tenant_pool.proto#L24 (tenant_pool_config.node_type)"
+          "visible": true,
+          "comment": "Задаётся в конфиге: https://github.com/ydb-platform/ydb/blob/main/ydb/core/protos/tenant_pool.proto#L24 (tenant_pool_config.node_type)\nНО: она нужна при запуске динамических нод в режиме slot."
         },
         "--grpc-public-address-v4": {
           "visible": false,
@@ -350,6 +350,9 @@
         "{-r|--restarts-count-file}": {
           "visible": false,
           "comment": "Задаётся в конфиге: https://github.com/ydb-platform/ydb/blob/main/ydb/core/protos/config.proto#L629 (restarts_count_config.restarts_count_file)"
+        },
+        "--data-center": {
+          "comment": "Используется для динамических нод, убирать нельзя"
         }
       }
     }
